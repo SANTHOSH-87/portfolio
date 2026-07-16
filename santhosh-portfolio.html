@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santhosh K — Embedded Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D1F1A;
+    --panel:#12261F;
+    --panel-2:#16302677;
+    --trace:#C87F4A;
+    --pad:#E8B84B;
+    --ink:#EAF2ED;
+    --muted:#8FA89B;
+    --line:#24463A;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(200,127,74,0.10) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:var(--pad);}
+
+  /* Trace divider */
+  .trace{
+    display:flex; align-items:center; gap:10px; margin:0 auto; max-width:1000px; padding:0 24px;
+  }
+  .trace .line{flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--trace), transparent);}
+  .trace .pad{width:7px; height:7px; border-radius:50%; background:var(--pad); box-shadow:0 0 8px var(--pad);}
+
+  header.hero{
+    max-width:1000px; margin:0 auto; padding:90px 24px 60px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing:3px; color:var(--trace);
+    text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--trace); display:inline-block;}
+  h1{
+    font-family:'Space Mono', monospace;
+    font-size:clamp(38px,7vw,72px);
+    margin:0 0 8px 0;
+    letter-spacing:-1px;
+    line-height:1.05;
+  }
+  h1 .chip{
+    color:var(--pad);
+  }
+  .tagline{
+    font-size:19px; color:var(--muted); max-width:620px; margin-top:14px;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:22px; margin-top:34px; font-family:'Space Mono',monospace; font-size:13px; color:var(--muted);
+  }
+  .contact-row span{display:flex; align-items:center; gap:8px;}
+  .contact-row span::before{content:'▸'; color:var(--trace);}
+
+  section{max-width:1000px; margin:0 auto; padding:64px 24px;}
+  .sec-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:34px;
+  }
+  .sec-num{font-family:'Space Mono',monospace; color:var(--trace); font-size:13px;}
+  .sec-title{
+    font-family:'Space Mono',monospace; font-size:22px; text-transform:uppercase; letter-spacing:2px; color:var(--ink);
+  }
+
+  /* Objective panel */
+  .objective{
+    background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:32px;
+    position:relative; font-size:17px; color:#D3E4DC;
+  }
+  .objective::before{
+    content:'/* career objective */'; position:absolute; top:-11px; left:20px; background:var(--bg);
+    padding:0 10px; font-family:'Space Mono',monospace; font-size:11px; color:var(--trace);
+  }
+
+  /* Education */
+  .edu-item{
+    border-left:2px solid var(--line); padding:4px 0 28px 24px; position:relative;
+  }
+  .edu-item::before{
+    content:''; position:absolute; left:-6px; top:8px; width:10px; height:10px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--pad);
+  }
+  .edu-item:last-child{padding-bottom:4px;}
+  .edu-degree{font-size:18px; font-weight:500; color:var(--ink);}
+  .edu-school{color:var(--muted); font-size:15px; margin-top:2px;}
+  .edu-meta{
+    font-family:'Space Mono',monospace; font-size:12px; color:var(--trace); margin-top:8px; display:flex; gap:18px; flex-wrap:wrap;
+  }
+
+  /* Skills as component footprints */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px;
+  }
+  .chip-skill{
+    border:1px solid var(--line); background:var(--panel); border-radius:6px;
+    padding:20px 16px; text-align:center; position:relative;
+  }
+  .chip-skill::before, .chip-skill::after{
+    content:''; position:absolute; width:14px; height:2px; background:var(--trace);
+    top:50%; transform:translateY(-50%);
+  }
+  .chip-skill::before{left:-14px;}
+  .chip-skill::after{right:-14px;}
+  .chip-skill .name{font-family:'Space Mono',monospace; font-size:14px; color:var(--ink);}
+
+  /* Projects */
+  .project{
+    border:1px solid var(--line); border-radius:4px; padding:28px; margin-bottom:20px; background:var(--panel);
+  }
+  .project-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;}
+  .project-title{font-size:19px; font-weight:500; color:var(--ink);}
+  .project-year{font-family:'Space Mono',monospace; font-size:13px; color:var(--pad);}
+  .project-desc{margin-top:10px; color:var(--muted); font-size:15px;}
+
+  /* Internship / lists */
+  .role{margin-bottom:26px;}
+  .role-title{font-size:17px; color:var(--ink); font-weight:500;}
+  .role ul{margin:10px 0 0 0; padding-left:18px; color:var(--muted); font-size:15px;}
+  .role li{margin-bottom:6px;}
+
+  .pill-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .pill{
+    font-family:'Space Mono',monospace; font-size:12px; color:var(--muted); border:1px solid var(--line);
+    border-radius:20px; padding:8px 14px;
+  }
+
+  footer{
+    max-width:1000px; margin:0 auto; padding:60px 24px 100px; text-align:center; color:var(--muted); font-size:13px;
+    font-family:'Space Mono',monospace;
+  }
+
+  /* Edit mode */
+  [data-key]{outline-offset:6px; border-radius:4px; transition:background .15s;}
+  body.editing [data-key]:hover{background:rgba(232,184,74,0.06); outline:1px dashed var(--pad);}
+  body.editing [data-key]{cursor:text;}
+
+  .edit-controls{
+    position:fixed; bottom:26px; right:26px; z-index:100; display:flex; gap:10px;
+  }
+  .edit-btn{
+    font-family:'Space Mono',monospace; font-size:12px; letter-spacing:1px; text-transform:uppercase;
+    background:var(--panel); color:var(--ink); border:1px solid var(--trace); border-radius:30px;
+    padding:12px 20px; cursor:pointer;
+  }
+  .edit-btn.primary{background:var(--pad); color:#12261F; border-color:var(--pad); font-weight:700;}
+  .edit-btn:hover{opacity:0.85;}
+  .save-toast{
+    position:fixed; bottom:80px; right:26px; z-index:100; background:var(--panel); border:1px solid var(--pad);
+    color:var(--ink); font-family:'Space Mono',monospace; font-size:12px; padding:10px 16px; border-radius:6px;
+    opacity:0; transform:translateY(6px); transition:all .25s; pointer-events:none;
+  }
+  .save-toast.show{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Embedded Systems · IoT · Circuit Design</div>
+  <h1 data-key="name">SANTHOSH<span class="chip">.K</span></h1>
+  <div class="tagline" data-key="tagline">Aspiring Embedded Systems Engineer building reliable hardware around Embedded C, IoT and circuit design — currently in my final year at Nandha Engineering College.</div>
+  <div class="contact-row" data-key="contact">
+    <span>Erode, Tamil Nadu</span>
+    <span>+91 9842968193</span>
+    <span>santhoshkarthikeyan789@gmail.com</span>
+    <span><a href="https://www.linkedin.com/in/santhosh-k-646437304" target="_blank" rel="noopener">linkedin.com/in/santhosh-k-646437304</a></span>
+  </div>
+</header>
+
+<div class="trace"><div class="line"></div><div class="pad"></div><div class="line"></div></div>
+
+<section id="objective">
+  <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">Objective</span></div>
+  <div class="objective" data-key="objective">
+    To begin my career in the electronics industry as an Embedded Systems Engineer, leveraging my skills in Embedded C, embedded systems, IoT and circuit design to develop innovative and reliable engineering solutions while continuously learning new technologies.
+  </div>
+</section>
+
+<section id="education">
+  <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">Education</span></div>
+  <div data-key="education">
+    <div class="edu-item">
+      <div class="edu-degree">B.E. in Electronics and Communication Engineering</div>
+      <div class="edu-school">Nandha Engineering College (Autonomous), Erode</div>
+      <div class="edu-meta"><span>2023 – 2027</span><span>CGPA 6.9 (through 5th semester)</span></div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-degree">HSC</div>
+      <div class="edu-school">Shree Venketeshwara Vidhayala Higher Secondary School, Gobi</div>
+      <div class="edu-meta"><span>2021 – 2023</span><span>61%</span></div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-degree">SSLC</div>
+      <div class="edu-school">Shree Venketeshwara Vidhayala Matriculation School, Gobi</div>
+      <div class="edu-meta"><span>2020 – 2021</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="trace"><div class="line"></div><div class="pad"></div><div class="line"></div></div>
+
+<section id="skills">
+  <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">Technical Skills</span></div>
+  <div class="skills-grid" data-key="skills">
+    <div class="chip-skill"><div class="name">Embedded C</div></div>
+    <div class="chip-skill"><div class="name">Arduino IDE</div></div>
+    <div class="chip-skill"><div class="name">KiCad</div></div>
+    <div class="chip-skill"><div class="name">STM32CubeIDE</div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Projects</span></div>
+  <div data-key="projects">
+    <div class="project">
+      <div class="project-head">
+        <div class="project-title">Smart Gray Water Monitoring &amp; Recycling System</div>
+        <div class="project-year">2026</div>
+      </div>
+      <div class="project-desc">Developed a smart gray water recycling system using sensors to monitor water quality and level, enabling safe water reuse and conservation.</div>
+    </div>
+    <div class="project">
+      <div class="project-head">
+        <div class="project-title">Smart LPG Gas Leakage Detection &amp; Automatic Power Cut-off System</div>
+        <div class="project-year">2025</div>
+      </div>
+      <div class="project-desc">A smart safety system that detects LPG gas leakage in real time and automatically cuts off electrical power to prevent fire hazards and explosions.</div>
+    </div>
+  </div>
+</section>
+
+<div class="trace"><div class="line"></div><div class="pad"></div><div class="line"></div></div>
+
+<section id="internship">
+  <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">Internships</span></div>
+  <div data-key="internships">
+    <div class="role">
+      <div class="role-title">PCB Design Intern — Krish Tec</div>
+      <ul>
+        <li>Learning basic PCB schematic design and layouts using KiCad.</li>
+        <li>Acquired practical knowledge of PCB fabrication processes and electronic circuits.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <div class="role-title">PCB Design Intern — SAN Technovation Pvt. Ltd.</div>
+      <ul>
+        <li>Learned PCB design, schematic creation and circuit layout development.</li>
+        <li>Gained hands-on experience in circuit testing, debugging and embedded systems.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">Certifications</span></div>
+  <div class="pill-row" data-key="certs">
+    <div class="pill">NPTEL — Introduction to Industry 4.0 (Elite + Silver)</div>
+    <div class="pill">NPTEL — Cloud Computing (Elite)</div>
+  </div>
+</section>
+
+<div class="trace"><div class="line"></div><div class="pad"></div><div class="line"></div></div>
+
+<section id="participation">
+  <div class="sec-head"><span class="sec-num">07</span><span class="sec-title">Participation &amp; Co-curricular</span></div>
+  <div data-key="participation">
+    <div class="role">
+      <div class="role-title">Hackathons &amp; Events</div>
+      <ul>
+        <li>RegenHack VR 2.0 Hackathon 2025 — SRM Institute of Science and Technology, Chennai</li>
+        <li>Pradyut Parva-2 — Sri Sairam College of Engineering, Bangalore</li>
+      </ul>
+    </div>
+    <div class="role">
+      <div class="role-title">Co-curricular</div>
+      <ul>
+        <li>Tech Quiz — KSR Institute for Engineering and Technology</li>
+        <li>Paper Presentation — Saveetha Engineering College</li>
+        <li>Code Debugging — Karpagam Academy of Higher Education</li>
+        <li>Next Gen — Enthu Technology Solutions India Pvt. Ltd.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <div class="role-title">Extra-curricular</div>
+      <ul>
+        <li>Blood donation camp — Lions Club of Erode Supreme Charitable Trust Blood Centre</li>
+        <li>15-day NCC camp — tree plantation &amp; environment conservation activities</li>
+        <li>Karate (Shito-Ryu, Bruce Lee Karate Do India) — Brown Belt II</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Santhosh K · Erode, Tamil Nadu · Built for the field, one trace at a time.</div>
+</footer>
+
+<div class="edit-controls">
+  <button class="edit-btn" id="editToggle">Edit page</button>
+  <button class="edit-btn primary" id="saveBtn" style="display:none;">Save changes</button>
+</div>
+<div class="save-toast" id="toast">Saved — visible to everyone viewing this page</div>
+
+<script>
+(function(){
+  const editables = document.querySelectorAll('[data-key]');
+  const editToggle = document.getElementById('editToggle');
+  const saveBtn = document.getElementById('saveBtn');
+  const toast = document.getElementById('toast');
+  const STORAGE_KEY = 'portfolio-content-v1';
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(()=> toast.classList.remove('show'), 2400);
+  }
+
+  async function loadContent(){
+    try{
+      const result = await window.storage.get(STORAGE_KEY, true);
+      if(result && result.value){
+        const data = JSON.parse(result.value);
+        editables.forEach(el=>{
+          const key = el.getAttribute('data-key');
+          if(data[key] !== undefined){
+            el.innerHTML = data[key];
+          }
+        });
+      }
+    }catch(e){
+      // no saved content yet — defaults from the HTML stay as-is
+      console.log('No saved portfolio content yet, using defaults.');
+    }
+  }
+
+  function setEditing(on){
+    document.body.classList.toggle('editing', on);
+    editables.forEach(el => el.contentEditable = on ? 'true' : 'false');
+    editToggle.textContent = on ? 'Cancel' : 'Edit page';
+    saveBtn.style.display = on ? 'inline-block' : 'none';
+  }
+
+  let isEditing = false;
+  editToggle.addEventListener('click', ()=>{
+    isEditing = !isEditing;
+    setEditing(isEditing);
+  });
+
+  saveBtn.addEventListener('click', async ()=>{
+    const data = {};
+    editables.forEach(el=>{
+      data[el.getAttribute('data-key')] = el.innerHTML;
+    });
+    try{
+      const res = await window.storage.set(STORAGE_KEY, JSON.stringify(data), true);
+      if(res){
+        showToast('Saved — visible to everyone viewing this page');
+      }else{
+        showToast('Save failed — try again');
+      }
+    }catch(e){
+      showToast('Save failed — try again');
+      console.error(e);
+    }
+    isEditing = false;
+    setEditing(false);
+  });
+
+  loadContent();
+})();
+</script>
+
+</body>
+</html>
